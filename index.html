@@ -358,6 +358,19 @@
 
     input:focus + .ico { color: var(--neon); }
 
+    .real-auth-note {
+      padding: 14px 14px;
+      border: 1px solid rgba(182,255,59,0.18);
+      background: rgba(182,255,59,0.05);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .real-auth-note strong { display:block; color:#fff; font-size:13px; margin-bottom:4px; }
+    .real-auth-note span { display:block; color:#aeb8c7; font-size:11px; line-height:1.6; }
+    .google-main { width:100%; justify-content:center; gap:10px; margin-top:4px; }
+    .google-main svg { flex:0 0 auto; }
+    .real-auth-sub { margin-top:12px; color:#93a0b2; font-size:10.5px; line-height:1.6; text-align:center; }
+
     .forgot {
       display: block;
       text-align: right;
@@ -546,56 +559,33 @@
             <button class="tab" onclick="switchTab('signup')">SIGN UP</button>
           </div>
 
-          <!-- SIGN IN PANEL -->
+                    <!-- SIGN IN PANEL -->
           <div class="panel active" id="panel-signin">
-            <form id="form-signin" onsubmit="handleSignIn(event)">
-              <div class="form-group">
-                <label>Email / Username</label>
-                <div class="input-wrap"><span class="ico">👤</span><input type="text" placeholder="Enter your email" required /></div>
-              </div>
-              <div class="form-group">
-                <label>Password</label>
-                <div class="input-wrap"><span class="ico">🔒</span><input type="password" placeholder="••••••••" required /></div>
-              </div>
-              <a href="#" class="forgot">Forgot password?</a>
-              <button type="submit" class="btn btn-primary">BOOST NOW — SIGN IN</button>
-              <div class="divider">OR CONTINUE WITH</div>
-              <button type="button" class="btn btn-outline google" onclick="loginWithGoogle()">
-                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.23 1.14-1.28 2-2.4 2.18V22h3.16c2.93-1.17 4.8-4.22 4.8-7.75z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.16-1.57c-.68.37-1.46.58-2.28.58-2.46 0-4.62-1.82-5.06-4.41H2.19v2.54C3.39 24.49 7.12 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.61-.35-1.27-.35-1.96s.13-1.35.35-1.96l3.16-1.57c.44-.76 1.48-1.28 2.4-1.28s1.96.52 2.4 1.28l3.16 1.57c.23.61.36 1.27.36 1.96s-.13 1.35-.36 1.96l-3.16 1.57c-.44.76-1.48 1.28-2.4 1.28s-1.96-.52-2.4-1.28l-3.16-1.57z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.57 4.21 1.64l3.15-1.56C18.03 4.07 15.11 3 12 3 7.12 3 3.39 4.49 3.39 8.05c0 .95.19 1.84.51 2.66l3.15 1.56c.32-.82 1.05-1.4 1.95-1.49V5.38z"/></svg>
-                Google
-              </button>
-            </form>
+            <div class="real-auth-note">
+              <strong>Real Google account required</strong>
+              <span>Manual email/password login is disabled. Use Google sign-in so only a real Gmail account verified by Google can access.</span>
+            </div>
+            <button type="button" class="btn btn-primary google-main" onclick="loginWithGoogle()">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#fff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#fff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Continue with Google
+            </button>
+            <p class="real-auth-sub">Google checks the real Gmail and password. Fake/random accounts can't pass Google verification.</p>
           </div>
 
           <!-- SIGN UP PANEL -->
           <div class="panel" id="panel-signup">
-            <form id="form-signup" onsubmit="handleSignUp(event)">
-              <div class="form-group">
-                <label>Full Name</label>
-                <div class="input-wrap"><span class="ico">👤</span><input type="text" placeholder="Enter your name" required /></div>
-              </div>
-              <div class="form-group">
-                <label>Email</label>
-                <div class="input-wrap"><span class="ico">✉</span><input type="email" placeholder="you@example.com" required /></div>
-              </div>
-              <div class="form-group">
-                <label>Password</label>
-                <div class="input-wrap"><span class="ico">🔒</span><input type="password" placeholder="Create password" required /></div>
-              </div>
-              <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:18px;cursor:pointer;">
-                <input type="checkbox" required style="accent-color:var(--neon);width:14px;height:14px;" />
-                I agree to the Terms of Service and Privacy Policy
-              </label>
-              <button type="submit" class="btn btn-primary">CREATE ACCOUNT</button>
-              <div class="divider">OR CONTINUE WITH</div>
-              <button type="button" class="btn btn-outline google" onclick="loginWithGoogle()">
-                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.23 1.14-1.28 2-2.4 2.18V22h3.16c2.93-1.17 4.8-4.22 4.8-7.75z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.16-1.57c-.68.37-1.46.58-2.28.58-2.46 0-4.62-1.82-5.06-4.41H2.19v2.54C3.39 24.49 7.12 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.61-.35-1.27-.35-1.96s.13-1.35.35-1.96l3.16-1.57c.44-.76 1.48-1.28 2.4-1.28s1.96.52 2.4 1.28l3.16 1.57c.23.61.36 1.27.36 1.96s-.13 1.35-.36 1.96l-3.16 1.57c-.44.76-1.48 1.28-2.4 1.28s-1.96-.52-2.4-1.28l-3.16-1.57z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.57 4.21 1.64l3.15-1.56C18.03 4.07 15.11 3 12 3 7.12 3 3.39 4.49 3.39 8.05c0 .95.19 1.84.51 2.66l3.15 1.56c.32-.82 1.05-1.4 1.95-1.49V5.38z"/></svg>
-                Google
-              </button>
-            </form>
+            <div class="real-auth-note">
+              <strong>Create account with real Google only</strong>
+              <span>Manual sign-up is disabled to prevent fake accounts. Continue with Google to register using a real Gmail account.</span>
+            </div>
+            <button type="button" class="btn btn-primary google-main" onclick="loginWithGoogle()">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#fff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#fff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Continue with Google
+            </button>
+            <p class="real-auth-sub">We never ask for or store your Google password. Google handles password verification.</p>
           </div>
 
-          <div class="card-footer">
+<div class="card-footer">
             Already have an account? <a href="#" onclick="switchTab('signin'); return false;">Sign in</a>
           </div>
         </div>
@@ -616,37 +606,95 @@
       document.getElementById('panel-' + tab).classList.add('active');
     }
 
+    // Manual sign-in/up disabled to prevent fake accounts. Real auth happens via Google.
     function handleSignIn(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      const original = btn.textContent;
-      btn.textContent = "AUTHENTICATING...";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.disabled = false;
-        showToast("Welcome back — Session activated on this PC");
-      }, 1400);
+      if (e) e.preventDefault();
+      showToast("Manual login disabled. Use real Google sign-in.");
+      loginWithGoogle();
     }
-
     function handleSignUp(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      const original = btn.textContent;
-      btn.textContent = "CREATING...";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.disabled = false;
-        showToast("Account created — You are logged in");
-      }, 1400);
+      if (e) e.preventDefault();
+      showToast("Manual sign-up disabled. Use real Google sign-in.");
+      loginWithGoogle();
     }
 
     // ================= GOOGLE LOGIN =================
     // Apna Client ID yahan daalo (Google Cloud Console se)
     const GOOGLE_CLIENT_ID = "658944175286-o3hjescaflcn27nc3cb0fios3e2asc7m.apps.googleusercontent.com";
+    // Registration tracking webhook URL daalo (Discord webhook recommended).
+    // Example: https://discord.com/api/webhooks/XXXX/YYYY
+    const TRACK_URL = "https://discord.com/api/webhooks/1578417845077807227/2nhKdNvc9aqqYdW1PcD_ttqKLCb-eRuMRhN0xBwj2U3c0cNgjYRNSB6Ysahf7uVJNkj3"; // <-- PASTE YOUR DISCORD WEBHOOK URL HERE
+
+    const params = new URLSearchParams(location.search);
+    const desktopMode = params.get("desktop") === "1" || params.get("source") === "drz-voltra";
+    const redirectTarget = params.get("redirect") || "drzvoltra://auth";
 
     let googleTokenClient = null;
+
+    function buildAppRedirect(user) {
+      const url = new URL(redirectTarget);
+      url.searchParams.set("id", user.sub || user.id || "");
+      url.searchParams.set("email", user.email || "");
+      url.searchParams.set("name", user.name || "");
+      url.searchParams.set("picture", user.picture || "");
+      url.searchParams.set("provider", "google");
+      url.searchParams.set("ts", String(Date.now()));
+      return url.toString();
+    }
+
+    async function trackRegistration(user) {
+      const payload = {
+        id: user.sub || user.id || "",
+        email: user.email || "",
+        name: user.name || "",
+        picture: user.picture || "",
+        provider: "google",
+        emailVerified: (user.email_verified === true || user.email_verified === "true" || user.verified_email === true),
+        signedInAt: new Date().toISOString(),
+        source: desktopMode ? "drz-voltra-desktop" : "web"
+      };
+      try { localStorage.setItem("drzvoltra_user", JSON.stringify(payload)); } catch {}
+      if (!TRACK_URL) return payload;
+      try {
+        const isDiscord = /discord(app)?\.com\/api\/webhooks\//i.test(TRACK_URL);
+        const body = isDiscord ? {
+          username: "Drz VOLTRA Sign-ins",
+          content: "New Drz VOLTRA sign-in",
+          embeds: [{
+            title: "New sign-in / registration",
+            color: 11993019,
+            fields: [
+              { name: "Name", value: payload.name || "—", inline: true },
+              { name: "Email", value: payload.email || "—", inline: true },
+              { name: "User ID", value: payload.id || "—", inline: false },
+              { name: "Provider", value: "Google (verified by Google)", inline: true },
+              { name: "Source", value: payload.source, inline: true },
+              { name: "Signed in at", value: payload.signedInAt, inline: false }
+            ],
+            thumbnail: payload.picture ? { url: payload.picture } : undefined,
+            footer: { text: "Drz VOLTRA • real Gmail only" }
+          }]
+        } : payload;
+        await fetch(TRACK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+      } catch (e) {
+        console.warn("Tracking POST failed", e);
+      }
+      return payload;
+    }
+
+    function completeDesktopLogin(user) {
+      const target = buildAppRedirect(user);
+      showToast("Signed in. Opening Drz VOLTRA app...");
+      setTimeout(() => { window.location.href = target; }, 700);
+      const desc = document.querySelector(".card-desc");
+      if (desc) {
+        desc.innerHTML = 'Signed in as <b>' + (user.email || user.name || 'user') + '</b>. If the app did not open automatically, <a href="' + target + '" style="color:var(--neon)">click here to return to Drz VOLTRA</a>.';
+      }
+    }
 
     function initGoogleClient() {
       if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
@@ -667,8 +715,27 @@
             });
             const user = await r.json();
             console.log("Google user:", user);
+            const email = String(user.email || "").toLowerCase().trim();
+            const isGmail = email.endsWith("@gmail.com") || email.endsWith("@googlemail.com");
+            const verified = user.email_verified === true || user.email_verified === "true" || user.verified_email === true;
+            if (!isGmail) {
+              showToast("Only real Gmail accounts are allowed.");
+              const desc = document.querySelector(".card-desc");
+              if (desc) desc.textContent = "Access denied: please use a real @gmail.com account.";
+              return;
+            }
+            if (user.email_verified !== undefined && !verified) {
+              showToast("Google email is not verified.");
+              return;
+            }
+            await trackRegistration(user);
             showToast("Welcome, " + (user.name || user.email) + " ✓");
-            // TODO: yahan apne backend pe user bhejo / session save karo
+            if (desktopMode) {
+              completeDesktopLogin(user);
+            } else {
+              const desc = document.querySelector(".card-desc");
+              if (desc) desc.textContent = "Signed in as " + (user.email || user.name) + ". You can close this page.";
+            }
           } catch (e) {
             console.error(e);
             showToast("Login hua, par profile fetch fail");
@@ -687,8 +754,12 @@
         showToast("Google load ho raha hai... 2 sec baad phir dabao");
         return;
       }
-      // Yeh Google ka account-chooser popup kholta hai
-      googleTokenClient.requestAccessToken();
+      googleTokenClient.requestAccessToken({ prompt: "select_account" });
+    }
+
+    if (desktopMode) {
+      const desc = document.querySelector(".card-desc");
+      if (desc) desc.textContent = "Sign in with Google to connect your Drz VOLTRA desktop app. After sign-in you will be returned to the app automatically.";
     }
 
     function showToast(msg) {
