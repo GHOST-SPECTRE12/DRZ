@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drz VOLTRA | Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --panel: #0b0d12;
+      --panel-2: #11141c;
+      --neon: #00ff41;
+      --neon-dim: rgba(0, 255, 65, 0.15);
+      --accent: #00d9ff;
+      --text: #e8eaf2;
+      --muted: #8a93a8;
+      --danger: #ff3b30;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 0 30px rgba(0, 255, 65, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .brand, .btn-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ---------- Background effects ---------- */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--glass-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-color: transparent;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 40px; }
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, var(--neon-dim) 0%, transparent 60%);
+      opacity: 0.5;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-2 {
+      top: auto;
+      bottom: -10%;
+      left: auto;
+      right: -10%;
+      background: radial-gradient(circle, rgba(0, 217, 255, 0.12) 0%, transparent 60%);
+      animation-duration: 8s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(1.15); opacity: 0.7; }
+    }
+
+    .scanline {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom,
+        transparent 50%, rgba(0, 0, 0, 0.25) 51%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    /* ---------- Header / Shell ---------- */
+    shell {
+      position: relative;
+      z-index: 10;
+      display: block;
+    }
+
+    .top-bar {
+      height: 40px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-left { display: flex; gap: 20px; align-items: center; }
+    .top-right { display: flex; gap: 16px; align-items: center; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.4);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 8px var(--neon);
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    /* ---------- Main ---------- */
+    main {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100vh - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    /* ---------- Auth Card ---------- */
+    .auth-wrap {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--neon);
+      text-shadow: 0 0 14px var(--neon);
+      margin-bottom: 4px;
+    }
+
+    .brand .bolt {
+      font-size: 26px;
+      filter: drop-shadow(0 0 6px var(--neon));
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      width: 100%;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(0,255,65,0.06) inset;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      opacity: 0.6;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .card-title .icon {
+      width: 18px; height: 18px;
+      border: 1px solid var(--neon);
+      border-radius: 4px;
+      color: var(--neon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      box-shadow: 0 0 10px var(--neon);
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Tabs ---------- */
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab:hover { color: var(--text); }
+
+    .tab.active {
+      color: var(--neon);
+      border-bottom-color: var(--neon);
+      box-shadow: 0 0 14px var(--neon-dim);
+      text-shadow: 0 0 8px var(--neon-dim);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.4s both;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ---------- Form ---------- */
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap .ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      transition: color 0.3s;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 11px 12px 11px 40px;
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.25s;
+    }
+
+    input::placeholder { color: rgba(138,147,168,0.45); }
+
+    input:focus {
+      border-color: var(--neon);
+      background: rgba(0,0,0,0.5);
+      box-shadow: 0 0 0 3px rgba(0,255,65,0.12);
+    }
+
+    input:focus + .ico { color: var(--neon); }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .forgot:hover { color: var(--neon); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: var(--neon);
+      color: #000;
+      box-shadow: 0 0 20px var(--neon);
+      margin-bottom: 14px;
+      animation: btnShake 3s ease-in-out infinite;
+    }
+
+    @keyframes btnShake {
+      0%,100%{transform: translateX(0)}
+      25%{transform: translateX(-2px)}
+      75%{transform: translateX(2px)}
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px var(--neon), 0 4px 12px rgba(0,0,0,0.4);
+      filter: brightness(1.15);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 0 0 0 rgba(0,255,65,0);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      box-shadow: 0 0 16px var(--neon-dim);
+      background: rgba(0,255,65,0.06);
+    }
+
+    .google {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .google svg { width: 18px; height: 18px; }
+
+    /* ---------- Divider ---------- */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--glass-border);
+    }
+
+    /* ---------- Footer ---------- */
+    .card-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .card-footer a {
+      color: var(--neon);
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .card-footer a:hover { opacity: 0.8; text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--panel);
+      border: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      animation: toastIn 0.4s both;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+
+    @keyframes toastIn {
+      from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+      to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    .toast .icon { color: var(--neon); font-weight: 700; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      .top-bar { padding: 0 14px; font-size: 10px; }
+      .brand { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="scanline"></div>
+
+  <shell>
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="pill"><span class="dot"></span>LIVE TELEMETRY</div>
+        <div class="pill">181 PROCESSES</div>
+      </div>
+      <div class="top-right">
+        <div class="pill">WINDOWS 10 · STANDARD</div>
+        <div class="pill">0.0 MB/s</div>
+      </div>
+    </div>
+
+    <main>
+      <div class="auth-wrap">
+        <div class="brand-header">
+          <div class="brand"><span class="bolt">⚡</span>DrZ VOLTRA</div>
+          <div class="brand-sub">Performance Engine · v1.0</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">▶</span>SESSION ACCESS</div>
+          <div class="card-desc">Log in to your DrZ VOLTRA account to unlock one-click tuning and live telemetry on this PC.</div>
+
+          <div class="tabs">
+            <button class="tab active" onclick="switchTab('signin')">SIGN IN</button>
+            <button class="tab" onclick="switchTab('signup')">SIGN UP</button>
+          </div>
+
+          <!-- SIGN IN PANEL -->
+          <div class="panel active" id="panel-signin">
+            <form id="form-signin" onsubmit="handleSignIn(event)">
+              <div class="form-group">
+                <label>Email / Username</label>
+                <div class="input-wrap"><span class="ico">👤</span><input type="text" placeholder="Enter your email" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <div class="input-wrap"><span class="ico">🔒</span><input type="password" placeholder="••••••••" required /></div>
+              </div>
+              <a href="#" class="forgot">Forgot password?</a>
+              <button type="submit" class="btn btn-primary">BOOST NOW — SIGN IN</button>
+              <div class="divider">OR CONTINUE WITH</div>
+              <button type="button" class="btn btn-outline google" onclick="loginWithGoogle()">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.23 1.14-1.28 2-2.4 2.18V22h3.16c2.93-1.17 4.8-4.22 4.8-7.75z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.16-1.57c-.68.37-1.46.58-2.28.58-2.46 0-4.62-1.82-5.06-4.41H2.19v2.54C3.39 24.49 7.12 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.61-.35-1.27-.35-1.96s.13-1.35.35-1.96l3.16-1.57c.44-.76 1.48-1.28 2.4-1.28s1.96.52 2.4 1.28l3.16 1.57c.23.61.36 1.27.36 1.96s-.13 1.35-.36 1.96l-3.16 1.57c-.44.76-1.48 1.28-2.4 1.28s-1.96-.52-2.4-1.28l-3.16-1.57z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.57 4.21 1.64l3.15-1.56C18.03 4.07 15.11 3 12 3 7.12 3 3.39 4.49 3.39 8.05c0 .95.19 1.84.51 2.66l3.15 1.56c.32-.82 1.05-1.4 1.95-1.49V5.38z"/></svg>
+                Google
+              </button>
+            </form>
+          </div>
+
+          <!-- SIGN UP PANEL -->
+          <div class="panel" id="panel-signup">
+            <form id="form-signup" onsubmit="handleSignUp(event)">
+              <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-wrap"><span class="ico">👤</span><input type="text" placeholder="Enter your name" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <div class="input-wrap"><span class="ico">✉</span><input type="email" placeholder="you@example.com" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <div class="input-wrap"><span class="ico">🔒</span><input type="password" placeholder="Create password" required /></div>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:18px;cursor:pointer;">
+                <input type="checkbox" required style="accent-color:var(--neon);width:14px;height:14px;" />
+                I agree to the Terms of Service and Privacy Policy
+              </label>
+              <button type="submit" class="btn btn-primary">CREATE ACCOUNT</button>
+              <div class="divider">OR CONTINUE WITH</div>
+              <button type="button" class="btn btn-outline google" onclick="loginWithGoogle()">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.23 1.14-1.28 2-2.4 2.18V22h3.16c2.93-1.17 4.8-4.22 4.8-7.75z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.16-1.57c-.68.37-1.46.58-2.28.58-2.46 0-4.62-1.82-5.06-4.41H2.19v2.54C3.39 24.49 7.12 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.61-.35-1.27-.35-1.96s.13-1.35.35-1.96l3.16-1.57c.44-.76 1.48-1.28 2.4-1.28s1.96.52 2.4 1.28l3.16 1.57c.23.61.36 1.27.36 1.96s-.13 1.35-.36 1.96l-3.16 1.57c-.44.76-1.48 1.28-2.4 1.28s-1.96-.52-2.4-1.28l-3.16-1.57z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.57 4.21 1.64l3.15-1.56C18.03 4.07 15.11 3 12 3 7.12 3 3.39 4.49 3.39 8.05c0 .95.19 1.84.51 2.66l3.15 1.56c.32-.82 1.05-1.4 1.95-1.49V5.38z"/></svg>
+                Google
+              </button>
+            </form>
+          </div>
+
+          <div class="card-footer">
+            Already have an account? <a href="#" onclick="switchTab('signin'); return false;">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </shell>
+
+  <div class="toast" id="toast">
+    <span class="icon">✓</span><span id="toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const btn = Array.from(document.querySelectorAll('.tab')).find(t => t.textContent.trim().toUpperCase() === (tab === 'signin' ? 'SIGN IN' : 'SIGN UP'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = "AUTHENTICATING...";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        showToast("Welcome back — Session activated on this PC");
+      }, 1400);
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = "CREATING...";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        showToast("Account created — You are logged in");
+      }, 1400);
+    }
+
+    // ================= GOOGLE LOGIN =================
+    // Apna Client ID yahan daalo (Google Cloud Console se)
+    const GOOGLE_CLIENT_ID = "658944175286-o3hjescaflcn27nc3cb0fios3e2asc7m.apps.googleusercontent.com";
+
+    let googleTokenClient = null;
+
+    function initGoogleClient() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
+      if (googleTokenClient) return true;
+
+      googleTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email profile",
+        callback: async (resp) => {
+          if (resp.error) {
+            showToast("Google error: " + resp.error);
+            console.error("Google auth error:", resp);
+            return;
+          }
+          try {
+            const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+              headers: { Authorization: "Bearer " + resp.access_token }
+            });
+            const user = await r.json();
+            console.log("Google user:", user);
+            showToast("Welcome, " + (user.name || user.email) + " ✓");
+            // TODO: yahan apne backend pe user bhejo / session save karo
+          } catch (e) {
+            console.error(e);
+            showToast("Login hua, par profile fetch fail");
+          }
+        },
+      });
+      return true;
+    }
+
+    function loginWithGoogle() {
+      if (GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
+        showToast("Client ID set nahi hai — index.html me daalo");
+        return;
+      }
+      if (!initGoogleClient()) {
+        showToast("Google load ho raha hai... 2 sec baad phir dabao");
+        return;
+      }
+      // Yeh Google ka account-chooser popup kholta hai
+      googleTokenClient.requestAccessToken();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // Google Identity Services script load karo, load hone par init
+    (function loadGoogle() {
+      const s = document.createElement('script');
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true;
+      s.defer = true;
+      s.onload = () => initGoogleClient();
+      s.onerror = () => console.error("Google GSI script load fail");
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
